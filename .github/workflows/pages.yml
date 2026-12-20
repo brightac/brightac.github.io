@@ -21,29 +21,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Export static site
-        run: npm run build:pages
-        env:
-          GITHUB_PAGES: "1"
-          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
-          NEXT_PUBLIC_SITE_ORIGIN: https://${{ github.repository_owner }}.github.io
-
+      # 旧站已并入 1x48.com：只发布 redirect/ 里的跳转页，Next.js 源码保留但不再构建
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./out
+          path: ./redirect
 
   deploy:
     environment:
